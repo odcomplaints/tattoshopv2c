@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Layout } from '../components/Layout'
 import AccordionGallery from '../components/AccordionGallery'
@@ -36,6 +36,15 @@ export function HomePage() {
   const { language, toggleLanguage, t } = useLanguage()
   const navigate = useNavigate()
   const shopMarqueeRef = useRef<HTMLSpanElement>(null)
+  // Scroll hint arrow disappears as soon as the visitor starts scrolling.
+  const [scrolled, setScrolled] = useState(false)
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 0)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   useEffect(() => {
     const track = shopMarqueeRef.current
@@ -55,7 +64,7 @@ export function HomePage() {
 
   // Setup scroll reveal animation for all data-reveal elements
   useEffect(() => {
-    const revealElements = document.querySelectorAll('[data-reveal]')
+    const revealElements = document.querySelectorAll('[data-reveal], [data-reveal-mobile]')
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -65,7 +74,8 @@ export function HomePage() {
           }
         })
       },
-      { threshold: 0.1 }
+      // Phones: fade in as soon as the first pixel scrolls into view. Desktop keeps the original 10 % threshold.
+      { threshold: window.matchMedia('(max-width: 767px)').matches ? 0 : 0.1 }
     )
 
     revealElements.forEach((el) => observer.observe(el))
@@ -85,7 +95,8 @@ export function HomePage() {
         </button>
       }
     >
-      <section className="mx-auto flex min-h-[58svh] max-w-4xl flex-col items-center justify-center pb-5 text-center">
+      {/* On phones the hero fills the first viewport (minus header + main padding) so the landing view shows only the intro and buttons. */}
+      <section className="relative mx-auto flex min-h-[calc(100svh-168px)] max-w-4xl flex-col items-center justify-center pb-5 text-center sm:min-h-[calc(100svh-216px)] md:min-h-[58svh]">
         <p className="text-xs uppercase tracking-widest text-accent">{t.home.eyebrow}</p>
         <h1 className="mt-5 w-full text-5xl font-black uppercase leading-[0.95] tracking-wide text-neutral-100 sm:text-7xl" style={{ color: '#ff3939' }}>
           OD COMPLAINTS
@@ -184,8 +195,25 @@ export function HomePage() {
             </SpecularButton>
           </div>
         </div>
+        {/* Phones only: hint that there is more content below the hero. */}
+        <span
+          aria-hidden="true"
+          className={`absolute inset-x-0 bottom-8 mx-auto h-6 w-6 transition-opacity duration-300 md:hidden ${scrolled ? 'opacity-0' : 'opacity-100'}`}
+        >
+          <svg
+            className="scroll-hint h-6 w-6 text-neutral-400"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M6 9l6 6 6-6" />
+          </svg>
+        </span>
       </section>
-      <section className="pt-20 text-center sm:pt-28">
+      <section className="pt-12 text-center sm:pt-16 md:pt-12" data-reveal-mobile>
         <div className="mb-8 flex flex-col items-center justify-center gap-3">
           <h2 className="text-sm font-medium uppercase tracking-widest text-neutral-100">Latest work</h2>
           <Link className="text-xs uppercase tracking-widest text-neutral-300 underline underline-offset-4 transition-colors hover:text-accent" to="/work">View all work</Link>

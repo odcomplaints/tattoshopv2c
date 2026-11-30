@@ -99,9 +99,41 @@ body::before {
     animation: scroll-reveal-in 600ms ease-out forwards;
   }
 
+  /* Scroll hint arrow on the mobile hero: slow bob + fade. */
+  .scroll-hint {
+    animation: scroll-hint-bob 1.8s ease-in-out infinite;
+  }
+
+  @keyframes scroll-hint-bob {
+    0%,
+    100% {
+      opacity: 0.35;
+      transform: translateY(0);
+    }
+    50% {
+      opacity: 1;
+      transform: translateY(6px);
+    }
+  }
+
+  /* Same reveal, but phones only (desktop shows the element right away). */
+  @media (max-width: 767px) {
+    [data-reveal-mobile] {
+      opacity: 0;
+      transform: translateY(1.5rem);
+    }
+
+    [data-reveal-mobile].reveal-active {
+      animation: scroll-reveal-in 600ms ease-out forwards;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     [data-reveal],
-    [data-reveal].reveal-active {
+    [data-reveal].reveal-active,
+    [data-reveal-mobile],
+    [data-reveal-mobile].reveal-active,
+    .scroll-hint {
       opacity: 1;
       transform: none;
       animation: none;
