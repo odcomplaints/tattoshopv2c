@@ -185,7 +185,7 @@ export function HomePage() {
           </div>
         </div>
       </section>
-      <section className="pt-8 text-center sm:pt-12">
+      <section className="pt-20 text-center sm:pt-28">
         <div className="mb-8 flex flex-col items-center justify-center gap-3">
           <h2 className="text-sm font-medium uppercase tracking-widest text-neutral-100">Latest work</h2>
           <Link className="text-xs uppercase tracking-widest text-neutral-300 underline underline-offset-4 transition-colors hover:text-accent" to="/work">View all work</Link>

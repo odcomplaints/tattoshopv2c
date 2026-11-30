@@ -62,6 +62,10 @@ export const work: Work[] = [
   { id: 'thorn', title: 'Thorn', date: new Date('2026-11-04'), style: 'Tribal', bodyPart: 'Flash design', image: '/assets/work/IMG_8767%201.png', claim: THORN_CLAIM },
   { id: 'ethereal', title: 'Ethereal', date: new Date('2026-11-20'), style: 'Fineline', bodyPart: 'Full body', image: '/assets/work/IMG_8999%201.png' },
   { id: 'mirage', title: 'Mirage', date: new Date('2026-11-20'), style: 'Blackwork', bodyPart: 'Full body', image: '/assets/work/IMG_8999%202.png', claim: MIRAGE_CLAIM },
+  { id: 'ironweed', title: 'Ironweed', date: new Date('2026-11-29'), style: 'Tribal', bodyPart: 'Flash design', image: '/assets/work/ironweed.png' },
+  { id: 'spine', title: 'Spine', date: new Date('2026-11-29'), style: 'Tribal', bodyPart: 'Flash design', image: '/assets/work/spine.png' },
+  { id: 'bramble', title: 'Bramble', date: new Date('2026-11-29'), style: 'Tribal', bodyPart: 'Flash design', image: '/assets/work/bramble.png' },
+  { id: 'hook', title: 'Hook', date: new Date('2026-11-29'), style: 'Tribal', bodyPart: 'Flash design', image: '/assets/work/hook.png' },
   // Hidden: Aftermath, Ashes, Reverie, Fracture
   // { title: 'Aftermath', date: new Date('2026-09-22'), style: 'Blackwork', bodyPart: 'Forearm', image: '/assets/work/img-8229.png', zoom: 1.5 },
   // { title: 'Ashes', date: new Date('2026-09-30'), style: 'Blackwork', bodyPart: 'Forearm', image: '/assets/work/img-8367.png', zoom: 1.5 },

@@ -10,7 +10,6 @@ import { useShop } from '../context/ShopContext'
 import { shopItems } from '../data/shop'
 import type { ShopItem } from '../data/shop'
 import { FEATURED_ORDER } from '../data/featuredOrder'
-import { isPrintOnDemand } from '../data/printOnDemand'
 import { optimizedSrc, responsiveImage } from '../lib/image'
 
 const SHOP_HEROES = [
@@ -24,7 +23,6 @@ const JERSEYS = /jersey|trikot|trainingsjacke|tracksuit|fc bayern|lakers/i
 
 const CATEGORIES: { id: string; label: string; match: (item: ShopItem) => boolean }[] = [
   { id: 'all', label: 'All items', match: () => true },
-  { id: 'pod', label: 'POD', match: (i) => isPrintOnDemand(i.id) },
   { id: 'tops', label: 'All tops', match: (i) => /t-shirt|hemd|polo|longsleeve|jersey/i.test(i.category) },
   { id: 'knit', label: 'Hoodies & knit', match: (i) => /hoodie|pullover|strick/i.test(i.category) },
   { id: 'jackets', label: 'Jackets', match: (i) => /jacke/i.test(i.category) },
