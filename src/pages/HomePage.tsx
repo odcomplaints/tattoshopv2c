@@ -105,7 +105,7 @@ export function HomePage() {
       }
     >
       {/* On phones the hero fills the first viewport (minus header + main padding) so the landing view shows only the intro and buttons; the extra bottom padding lifts the content a bit above center. */}
-      <section className="relative mx-auto flex min-h-[calc(100svh-168px)] max-w-4xl flex-col items-center justify-center pb-24 text-center sm:min-h-[calc(100svh-216px)] md:min-h-[58svh] md:pb-5">
+      <section className="relative mx-auto flex min-h-[calc(100svh-168px)] max-w-4xl flex-col items-center justify-center pb-40 text-center sm:min-h-[calc(100svh-216px)] md:min-h-[58svh] md:pb-5">
         <p className="text-xs uppercase tracking-widest text-accent">{t.home.eyebrow}</p>
         <h1 className="mt-5 w-full text-5xl font-black uppercase leading-[0.95] tracking-wide text-neutral-100 sm:text-7xl" style={{ color: '#ff3939' }}>
           OD COMPLAINTS
@@ -210,7 +210,7 @@ export function HomePage() {
           aria-label="Nach unten scrollen"
           tabIndex={scrolled ? -1 : 0}
           onClick={scrollToLatestWork}
-          className={`absolute inset-x-0 bottom-5 mx-auto flex h-11 w-11 items-center justify-center transition-opacity duration-300 md:hidden ${scrolled ? 'pointer-events-none opacity-0' : 'opacity-100'}`}
+          className={`absolute inset-x-0 bottom-14 mx-auto flex h-11 w-11 items-center justify-center transition-opacity duration-300 md:hidden ${scrolled ? 'pointer-events-none opacity-0' : 'opacity-100'}`}
         >
           <svg
             className="scroll-hint h-6 w-6 text-neutral-400"
