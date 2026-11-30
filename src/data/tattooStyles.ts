@@ -13,7 +13,6 @@ export const moodboardImages: MoodboardImage[] = [
   { src: '/flashes/tribal__02.png', alt: 'Flash 02' },
   { src: '/flashes/tribal__04.png', alt: 'Flash 04' },
   { src: '/flashes/tribal__06.png', alt: 'Flash 06' },
-  { src: '/flashes/tribal__07.png', alt: 'Flash 07' },
   { src: '/flashes/tribal__08.png', alt: 'Flash 08' },
   { src: '/flashes/tribal__09.png', alt: 'Flash 09' },
   { src: '/flashes/tribal__10.png', alt: 'Flash 10' },
