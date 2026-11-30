@@ -136,7 +136,9 @@ export function ShopPage() {
   useLayoutEffect(() => {
     if (!scrollToProducts.current) return
     scrollToProducts.current = false
-    productsRef.current?.scrollIntoView({ block: 'start', behavior: 'instant' })
+    // Window-only scroll: scrollIntoView() would also shift the Layout's overflow-hidden wrapper.
+    const products = productsRef.current
+    if (products) window.scrollTo({ top: products.getBoundingClientRect().top + window.scrollY - 16, behavior: 'instant' })
   }, [currentPage])
 
   useEffect(() => {
