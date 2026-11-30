@@ -240,7 +240,7 @@ export function Layout({
         >
           &times;
         </button>
-        <ul className="flex flex-col items-center gap-y-5 px-5 py-6 text-lg uppercase tracking-widest">
+        <ul className="flex flex-col items-center gap-y-8 px-5 py-6 text-3xl uppercase tracking-widest">
           {navigation.map((item, index) => (
             <li key={item.to}>
               <NavLink
