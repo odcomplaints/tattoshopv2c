@@ -68,6 +68,17 @@ export const podProducts: Record<string, PodProduct> = {
     productionTime: '5–10 Werktage',
     maxQuantity: 10,
   },
+  'pod-tee-04': {
+    id: 'pod-tee-04',
+    provider: 'PLATZHALTER – POD-Anbieter eintragen',
+    blank: 'PLATZHALTER – z. B. Stanley/Stella Creator 2.0 (STTU169)',
+    color: 'Schwarz',
+    placement: 'Front, ca. 30 × 40 cm',
+    printFile: 'PLATZHALTER – Link zur Druckdatei (PNG, 300 dpi)',
+    sizes: ['M', 'L'],
+    productionTime: '5–10 Werktage',
+    maxQuantity: 10,
+  },
 }
 
 export function getPodProduct(id: string): PodProduct | undefined {

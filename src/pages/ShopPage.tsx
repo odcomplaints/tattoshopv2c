@@ -10,6 +10,8 @@ import { useShop } from '../context/ShopContext'
 import { shopItems } from '../data/shop'
 import type { ShopItem } from '../data/shop'
 import { FEATURED_ORDER } from '../data/featuredOrder'
+import { isPrintOnDemand } from '../data/printOnDemand'
+import { DEFAULT_GRID_ZOOM, POD_GRID_ZOOM, gridZoom } from '../data/gridZoom'
 import { optimizedSrc, responsiveImage } from '../lib/image'
 
 const SHOP_HEROES = [
@@ -340,6 +342,7 @@ export function ShopPage() {
                     height="1000"
                     loading="lazy"
                     decoding="async"
+                    style={{ transform: `scale(${gridZoom[item.id] ?? (isPrintOnDemand(item.id) ? POD_GRID_ZOOM : DEFAULT_GRID_ZOOM)})` }}
                     className={`h-full w-full object-contain ${soldOut ? 'blur-[2px]' : ''}`}
                   />
                   {soldOut && (

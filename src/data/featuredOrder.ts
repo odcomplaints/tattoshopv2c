@@ -52,6 +52,7 @@ export const FEATURED_ORDER: string[] = [
   'pod-tee-02',
   'bape-tee-superman',
   'supreme-tshirt',
+  'pod-tee-04',
   'lakers-sweater',
   'newyork-longsleeve',
   'lakers-shirt',
