@@ -1453,7 +1453,7 @@ export const shopItems: ShopItem[] = [
     name: 'Techno Flyer (Video)',
     price: '50 EUR',
     category: 'Digital / Flyer',
-    image: '/assets/shop/digital/techno-flyer.png',
+    image: '/assets/placeholder/estgegegeg.png',
     availability: 'available',
     stock: 999,
     description:
