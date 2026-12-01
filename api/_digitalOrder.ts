@@ -135,7 +135,7 @@ export function renderDigitalEmailHtml(options: {
                     </td>
                   </tr>
                   <tr>
-                    <td style="padding:32px;">
+                    <td style="padding:32px;background-color:#000000;">
                       <p style="margin:0 0 6px;color:#FF3939;font-size:11px;letter-spacing:2px;text-transform:uppercase;">Bestellbestätigung</p>
                       <h1 style="margin:0 0 16px;color:#f5f5f5;font-size:24px;letter-spacing:2px;text-transform:uppercase;font-weight:600;">Danke${name ? `, ${escapeHtml(name)}` : ''}!</h1>
                       <p style="margin:0 0 12px;color:#c4c4c4;font-size:14px;line-height:1.7;">Deine Zahlung ist angekommen. Schön, dass du dabei bist – wir freuen uns auf dein Event und legen jetzt mit deinem Flyer los.</p>
