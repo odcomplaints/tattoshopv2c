@@ -27,6 +27,11 @@ export const catalog: Record<string, CatalogEntry> = {
   'pod-tee-01': { id: 'pod-tee-01', name: 'npm run dev Tee', priceCents: 3900, currency: 'eur', available: true, stock: 999 },
   'pod-tee-02': { id: 'pod-tee-02', name: 'Tribal Spirit Tee', priceCents: 3900, currency: 'eur', available: true, stock: 999 },
   'pod-tee-03': { id: 'pod-tee-03', name: 'OD Global Eyes Tee', priceCents: 3900, currency: 'eur', available: true, stock: 999 },
+  'pod-tee-04': { id: 'pod-tee-04', name: 'Burning Eye Tee', priceCents: 3900, currency: 'eur', available: true, stock: 999 },
+  'pod-tee-05': { id: 'pod-tee-05', name: 'UNC. Tee', priceCents: 3900, currency: 'eur', available: true, stock: 999 },
+  'pod-tee-06': { id: 'pod-tee-06', name: 'THC Tee', priceCents: 3900, currency: 'eur', available: true, stock: 999 },
+  // Digital service — no real stock; see src/data/digitalProducts.ts
+  'techno-flyer-video': { id: 'techno-flyer-video', name: 'Techno Flyer (Video)', priceCents: 5000, currency: 'eur', available: true, stock: 999 },
   'bape-shark-glow': { id: 'bape-shark-glow', name: 'Bape Shark Glow in the Dark', priceCents: 44000, currency: 'eur', available: true, stock: 1 },
   'bape-shark-lila': { id: 'bape-shark-lila', name: 'Bape Shark Hoodie Lila', priceCents: 45000, currency: 'eur', available: true, stock: 1 },
   'bape-shark-mickey': { id: 'bape-shark-mickey', name: 'Bape Shark × Mickey Mouse', priceCents: 62000, currency: 'eur', available: true, stock: 1 },

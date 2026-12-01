@@ -68,18 +68,18 @@ function renderClaimEmailHtml(options: {
   return `
 <!doctype html>
 <html>
-  <body style="margin:0;padding:0;background-color:#f4f4f4;font-family:Helvetica,Arial,sans-serif;">
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#f4f4f4;padding:32px 16px;">
+  <body style="margin:0;padding:0;background-color:#000000;font-family:Helvetica,Arial,sans-serif;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#000000;padding:32px 16px;">
       <tr>
         <td align="center">
-          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background-color:#0a0a0a;border-radius:2px;overflow:hidden;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background-color:#000000;border-radius:2px;overflow:hidden;">
             <tr>
               <td style="padding:28px 32px;background-color:#000000;">
                 <img src="${LOGO_URL}" alt="OD COMPLAINTS" width="140" style="display:block;border:0;outline:none;max-width:140px;height:auto;" />
               </td>
             </tr>
             <tr>
-              <td style="padding:32px;">
+              <td style="padding:32px;background-color:#000000;">
                 <p style="margin:0 0 6px;color:#FF3939;font-size:11px;letter-spacing:2px;text-transform:uppercase;">${escapeHtml(eyebrow)}</p>
                 <h1 style="margin:0 0 16px;color:#f5f5f5;font-size:22px;letter-spacing:1px;text-transform:uppercase;font-weight:500;">${escapeHtml(heading)}</h1>
                 <p style="margin:0 0 24px;color:#b5b5b5;font-size:13px;line-height:1.6;">${escapeHtml(intro)}</p>${downloadButtons}

@@ -11,6 +11,8 @@ import { getCatalogEntry } from '../src/data/catalog.js'
 import { stripeRequest, StripeError, randomSuffix } from './_stripe.js'
 import { getSoldOutIds } from './_soldout.js'
 import { getPodProduct } from '../src/data/printOnDemand.js'
+import { getDigitalProduct } from '../src/data/digitalProducts.js'
+import type { DigitalProduct } from '../src/data/digitalProducts.js'
 import { bookingConfig, isDateKeyAvailable } from '../src/data/bookingConfig.js'
 import { CLAIM_METADATA_TYPE, claimDeliveryFiles, formatClaimPrice, getClaimableWork, workIdFromCartId } from '../src/data/claims.js'
 import type { ClaimableWork } from '../src/data/claims.js'
@@ -193,6 +195,7 @@ export default async function handler(request: Request): Promise<Response> {
   const claimEntries: ClaimableWork[] = []
   let hasPodItems = false
   let hasPhysicalItems = false
+  const digitalProducts: DigitalProduct[] = []
   for (const raw of rawItems) {
     const id = typeof raw.id === 'string' ? raw.id : ''
     const quantity = Math.floor(Number(raw.quantity))
@@ -234,6 +237,28 @@ export default async function handler(request: Request): Promise<Response> {
     const maxQuantity = pod ? pod.maxQuantity : 20
     if (!Number.isFinite(quantity) || quantity < 1 || quantity > maxQuantity) {
       return json({ error: `Invalid quantity for ${entry.name}.` }, 400)
+    }
+
+    const digital = getDigitalProduct(id)
+    if (digital) {
+      // Made per event: one per order. Not shipped, so it never triggers address/shipping collection.
+      if (quantity !== 1 || digitalProducts.some((product) => product.id === digital.id)) {
+        return json({ error: `${entry.name} can only be ordered once per order.` }, 400)
+      }
+      digitalProducts.push(digital)
+      lineItems.push({
+        quantity: 1,
+        price_data: {
+          currency: entry.currency,
+          unit_amount: entry.priceCents,
+          product_data: {
+            name: entry.name,
+            description: `Digitale Dienstleistung · ${digital.deliverable} · Lieferung per E-Mail in ${digital.deliveryTime}`,
+            metadata: { product_id: entry.id, digital: 'true' },
+          },
+        },
+      })
+      continue
     }
 
     if (pod) {
@@ -299,11 +324,13 @@ export default async function handler(request: Request): Promise<Response> {
   }
 
   const hasClaims = claimEntries.length > 0
-  const claimOnly = hasClaims && !hasPhysicalItems
+  // Digital services go through the shop-order webhook path, so they rule out a claim-only session.
+  const claimOnly = hasClaims && !hasPhysicalItems && digitalProducts.length === 0
   const language = payload.language === 'de' ? 'de' : 'en'
   const metadata: Record<string, string> = claimOnly
     ? { type: CLAIM_METADATA_TYPE }
     : { type: 'shop-order', contains_pod: hasPodItems ? 'true' : 'false' }
+  if (digitalProducts.length > 0) metadata.contains_digital = 'true'
   if (hasClaims) {
     metadata.work_ids = claimEntries.map((entry) => entry.id).join(',')
     metadata.work_titles = claimEntries.map((entry) => entry.title).join(', ').slice(0, 480)
@@ -344,11 +371,29 @@ export default async function handler(request: Request): Promise<Response> {
         : {}),
       // POD providers usually require a phone number for the carrier.
       ...(hasPodItems ? { phone_number_collection: { enabled: true } } : {}),
+      // Digital services: ask for the event details (Stripe allows max 3 custom fields).
+      ...(digitalProducts.length > 0
+        ? {
+            custom_fields: digitalProducts
+              .flatMap((product) => product.checkoutFields)
+              .filter((field, index, all) => all.findIndex((other) => other.key === field.key) === index)
+              .slice(0, 3)
+              .map((field) => ({
+                key: field.key,
+                label: { type: 'custom', custom: field.label },
+                type: 'text',
+                optional: field.optional,
+                text: { maximum_length: 255 },
+              })),
+          }
+        : {}),
       // The exclusive-piece lock lives as long as the session does.
       ...(hasClaims ? { expires_at: Math.floor(Date.now() / 1000) + CHECKOUT_LIFETIME_SECONDS } : {}),
       ...(hasClaims
         ? { custom_text: { submit: { message: 'Digitale Dateien werden sofort nach der Zahlung bereitgestellt.' } } }
-        : {}),
+        : digitalProducts.length > 0
+          ? { custom_text: { submit: { message: 'Nach der Zahlung bekommst du eine Bestätigung mit Rechnung per E-Mail. Dein Flyer folgt per E-Mail.' } } }
+          : {}),
       metadata,
       // Tag sessions from this flow so they can be compared in the Dashboard.
       integration_identifier: `od-complaints-web-${randomSuffix()}`,

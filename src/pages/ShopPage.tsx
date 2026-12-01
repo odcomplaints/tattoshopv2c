@@ -11,6 +11,7 @@ import { shopItems } from '../data/shop'
 import type { ShopItem } from '../data/shop'
 import { FEATURED_ORDER } from '../data/featuredOrder'
 import { isPrintOnDemand } from '../data/printOnDemand'
+import { DEFAULT_GRID_ZOOM, POD_GRID_ZOOM, gridZoom } from '../data/gridZoom'
 import { optimizedSrc, responsiveImage } from '../lib/image'
 
 const SHOP_HEROES = [
@@ -24,7 +25,6 @@ const JERSEYS = /jersey|trikot|trainingsjacke|tracksuit|fc bayern|lakers/i
 
 const CATEGORIES: { id: string; label: string; match: (item: ShopItem) => boolean }[] = [
   { id: 'all', label: 'All items', match: () => true },
-  { id: 'pod', label: 'POD', match: (i) => isPrintOnDemand(i.id) },
   { id: 'tops', label: 'All tops', match: (i) => /t-shirt|hemd|polo|longsleeve|jersey/i.test(i.category) },
   { id: 'knit', label: 'Hoodies & knit', match: (i) => /hoodie|pullover|strick/i.test(i.category) },
   { id: 'jackets', label: 'Jackets', match: (i) => /jacke/i.test(i.category) },
@@ -138,7 +138,9 @@ export function ShopPage() {
   useLayoutEffect(() => {
     if (!scrollToProducts.current) return
     scrollToProducts.current = false
-    productsRef.current?.scrollIntoView({ block: 'start', behavior: 'instant' })
+    // Window-only scroll: scrollIntoView() would also shift the Layout's overflow-hidden wrapper.
+    const products = productsRef.current
+    if (products) window.scrollTo({ top: products.getBoundingClientRect().top + window.scrollY - 16, behavior: 'instant' })
   }, [currentPage])
 
   useEffect(() => {
@@ -340,6 +342,7 @@ export function ShopPage() {
                     height="1000"
                     loading="lazy"
                     decoding="async"
+                    style={{ transform: `scale(${gridZoom[item.id] ?? (isPrintOnDemand(item.id) ? POD_GRID_ZOOM : DEFAULT_GRID_ZOOM)})` }}
                     className={`h-full w-full object-contain ${soldOut ? 'blur-[2px]' : ''}`}
                   />
                   {soldOut && (
@@ -370,12 +373,12 @@ export function ShopPage() {
         )}
 
         {totalPages > 1 && (
-          <nav aria-label="Seitennavigation" className="mt-12 flex items-center justify-center gap-2 sm:mt-16">
+          <nav aria-label="Seitennavigation" className="mt-12 flex items-center justify-center gap-1 sm:mt-16 sm:gap-2">
             <button
               type="button"
               onClick={() => goToPage(currentPage - 1, true)}
               disabled={currentPage <= 1}
-              className="border border-neutral-800 px-3 py-2 text-xs uppercase tracking-widest text-neutral-300 transition-colors hover:border-neutral-600 hover:text-neutral-100 disabled:cursor-not-allowed disabled:opacity-30"
+              className="border border-neutral-800 px-2 py-1 text-[10px] uppercase tracking-widest text-neutral-300 transition-colors hover:border-neutral-600 sm:px-3 sm:py-2 sm:text-xs hover:text-neutral-100 disabled:cursor-not-allowed disabled:opacity-30"
               aria-label="Vorherige Seite"
             >
               &larr;
@@ -386,7 +389,7 @@ export function ShopPage() {
                 type="button"
                 onClick={() => goToPage(page, true)}
                 aria-current={page === currentPage ? 'page' : undefined}
-                className={`min-w-[2.5rem] border px-3 py-2 text-xs uppercase tracking-widest transition-colors ${
+                className={`min-w-[1.75rem] border px-2 py-1 text-[10px] uppercase tracking-widest transition-colors sm:min-w-[2.5rem] sm:px-3 sm:py-2 sm:text-xs ${
                   page === currentPage
                     ? 'border-accent text-accent'
                     : 'border-neutral-800 text-neutral-300 hover:border-neutral-600 hover:text-neutral-100'
@@ -399,7 +402,7 @@ export function ShopPage() {
               type="button"
               onClick={() => goToPage(currentPage + 1, true)}
               disabled={currentPage >= totalPages}
-              className="border border-neutral-800 px-3 py-2 text-xs uppercase tracking-widest text-neutral-300 transition-colors hover:border-neutral-600 hover:text-neutral-100 disabled:cursor-not-allowed disabled:opacity-30"
+              className="border border-neutral-800 px-2 py-1 text-[10px] uppercase tracking-widest text-neutral-300 transition-colors hover:border-neutral-600 sm:px-3 sm:py-2 sm:text-xs hover:text-neutral-100 disabled:cursor-not-allowed disabled:opacity-30"
               aria-label="Nächste Seite"
             >
               &rarr;

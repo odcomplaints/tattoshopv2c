@@ -7,6 +7,7 @@ import { useShop } from '../context/ShopContext'
 import { cartKey, maxCartQuantity } from '../lib/cart'
 import { shopItems } from '../data/shop'
 import { getPodProduct } from '../data/printOnDemand'
+import { getDigitalProduct } from '../data/digitalProducts'
 import { optimizedSrc, responsiveImage } from '../lib/image'
 
 export function ProductPage() {
@@ -35,6 +36,7 @@ export function ProductPage() {
   }
 
   const pod = getPodProduct(item.id)
+  const digital = getDigitalProduct(item.id)
   const needsSize = !!pod && !selectedSize
   const lineKey = cartKey({ id: item.id, size: pod ? (selectedSize ?? undefined) : undefined })
   const inCartQuantity = cart.find((entry) => cartKey(entry) === lineKey)?.quantity ?? 0
@@ -171,6 +173,8 @@ export function ProductPage() {
             <p className="mt-3 text-lg uppercase tracking-widest text-neutral-300">{item.price}</p>
           {available && pod ? (
             <p className="text-xs uppercase tracking-widest text-neutral-500">Wird nach Bestellung gedruckt</p>
+          ) : available && digital ? (
+            <p className="text-xs uppercase tracking-widest text-neutral-500">Digital · kein Versand</p>
           ) : available ? (
             <p className="text-xs uppercase tracking-widest text-neutral-500">
               {item.stock === 1 ? '1 Stück verfügbar' : `${item.stock} Stück verfügbar`}
@@ -185,6 +189,15 @@ export function ProductPage() {
               <li key={detail}>{detail}</li>
             ))}
           </ul>
+
+          {digital && (
+            <div className="border border-neutral-800 px-4 py-3 text-xs leading-6 text-neutral-400">
+              <p className="mt-1">
+                Wird individuell für dein Event gestaltet. Die Event-Infos gibst du beim Checkout an. Nach der Zahlung bekommst du
+                eine Bestätigung mit Rechnung per E-Mail. Lieferung: {digital.deliverable}, per E-Mail in {digital.deliveryTime}.
+              </p>
+            </div>
+          )}
 
           {pod && (
             <div className="border border-neutral-800 px-4 py-3 text-xs leading-6 text-neutral-400">
