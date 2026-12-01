@@ -1447,4 +1447,19 @@ export const shopItems: ShopItem[] = [
     color: 'blau',
     listed: true,
   },
+  {
+    // Digital service, see src/data/digitalProducts.ts. Last in the array and not in FEATURED_ORDER, so it sits at the very end of the shop.
+    id: 'techno-flyer-video',
+    name: 'Techno Flyer (Video)',
+    price: '50 EUR',
+    category: 'Digital / Flyer',
+    image: '/assets/shop/digital/techno-flyer.png',
+    availability: 'available',
+    stock: 999,
+    description:
+      'Animierter Techno-Flyer als Kurzvideo im Hochformat – roh, dunkel, szene-mäßig. Individuell für dein Event gestaltet, perfekt für Instagram Stories und Reels.',
+    details: ['Digitale Dienstleistung – kein Versand', 'Format: MP4, 1080 × 1920 (9:16)', 'Länge: ca. 10–15 Sekunden', 'Event-Infos gibst du beim Checkout an', 'Lieferung per E-Mail in 5–7 Werktagen'],
+    color: 'schwarz',
+    listed: true,
+  },
 ]

@@ -1,7 +1,7 @@
 # Projekt: Tattoo-Artist Portfolio & Booking
 
 ## Kontext
-Minimalistische Online-Präsenz für einen Tätowierer (Berlin).
+Minimalistische Online-Präsenz für einen Tätowierer (Schwäbisch Gmünd, bei Stuttgart).
 Stil-Referenz: velkasvestments.de – dunkel, roh, reduziert, Bilder im Fokus.
 
 ## Tech-Stack (nicht ändern ohne Rückfrage)
