@@ -17,8 +17,6 @@ type Session = Record<string, unknown>
 
 // Email clients need absolute, publicly reachable image URLs.
 const LOGO_URL = 'https://www.odcomplaints.com/assets/email/logo.png'
-/** Dark grey heart logo on black, used as the email background (public/assets/email/flyer-bg.png). */
-const BACKGROUND_URL = 'https://www.odcomplaints.com/assets/email/flyer-bg.png'
 
 export type DigitalLine = {
   product: DigitalProduct
@@ -74,12 +72,7 @@ function money(cents: number): string {
   return `${(cents / 100).toFixed(2).replace('.', ',')} EUR`
 }
 
-/**
- * Black email with the heart logo as background. The background image is set on the
- * table cell (style + legacy `background` attribute for wider client support); the
- * cell also has a solid black background, so clients that drop the image still show
- * a clean black email.
- */
+/** Plain black email (no background image: Gmail mobile renders those as a black block). */
 export function renderDigitalEmailHtml(options: {
   name: string
   lines: DigitalLine[]
@@ -123,11 +116,7 @@ export function renderDigitalEmailHtml(options: {
         <td align="center" style="padding:32px 16px;">
           <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;">
             <tr>
-              <td
-                background="${BACKGROUND_URL}"
-                bgcolor="#000000"
-                style="background-color:#000000;background-image:url('${BACKGROUND_URL}');background-repeat:no-repeat;background-position:center 120px;background-size:100% auto;padding:0;"
-              >
+              <td bgcolor="#000000" style="background-color:#000000;padding:0;">
                 <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
                   <tr>
                     <td style="padding:28px 32px 8px;">
