@@ -234,8 +234,8 @@ export async function sendPodOrderEmail(options: {
   const html = `
 <!doctype html>
 <html>
-  <body style="margin:0;padding:0;background-color:#f4f4f4;font-family:Helvetica,Arial,sans-serif;">
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#f4f4f4;padding:32px 16px;">
+  <body style="margin:0;padding:0;background-color:#000000;font-family:Helvetica,Arial,sans-serif;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#000000;padding:32px 16px;">
       <tr>
         <td align="center">
           <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background-color:#0a0a0a;border-radius:2px;overflow:hidden;">

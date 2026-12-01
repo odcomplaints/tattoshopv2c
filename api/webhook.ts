@@ -23,6 +23,8 @@ import { getPodProduct, isPrintOnDemand } from '../src/data/printOnDemand.js'
 import { bookingDocumentFilenames } from '../src/data/bookingDocuments.js'
 import { CLAIM_METADATA_TYPE } from '../src/data/claims.js'
 import { handleClaimAbandoned, handleClaimPaid } from './_claimFulfillment.js'
+import { isDigitalLineItem, sendDigitalOrderEmails } from './_digitalOrder.js'
+import { isDigitalProduct } from '../src/data/digitalProducts.js'
 
 const STRIPE_API_BASE = 'https://api.stripe.com'
 const STRIPE_API_VERSION = '2026-07-29.dahlia'
@@ -132,8 +134,8 @@ function renderOrderEmailHtml(options: {
   return `
 <!doctype html>
 <html>
-  <body style="margin:0;padding:0;background-color:#f4f4f4;font-family:Helvetica,Arial,sans-serif;">
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#f4f4f4;padding:32px 16px;">
+  <body style="margin:0;padding:0;background-color:#000000;font-family:Helvetica,Arial,sans-serif;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#000000;padding:32px 16px;">
       <tr>
         <td align="center">
           <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background-color:#0a0a0a;border-radius:2px;overflow:hidden;">
@@ -277,8 +279,8 @@ function renderBookingEmailHtml(options: {
   return `
 <!doctype html>
 <html>
-  <body style="margin:0;padding:0;background-color:#f4f4f4;font-family:Helvetica,Arial,sans-serif;">
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#f4f4f4;padding:32px 16px;">
+  <body style="margin:0;padding:0;background-color:#000000;font-family:Helvetica,Arial,sans-serif;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#000000;padding:32px 16px;">
       <tr>
         <td align="center">
           <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background-color:#0a0a0a;border-radius:2px;overflow:hidden;">
@@ -479,8 +481,8 @@ async function handleCheckoutCompleted(session: Record<string, unknown>, siteOri
       const productId = item.price?.product?.metadata?.product_id
       const quantity = item.quantity ?? 1
       const entry = productId ? getCatalogEntry(productId) : undefined
-      // POD items are printed to order — never count them against stock.
-      if (!productId || !entry || isPrintOnDemand(productId)) return null
+      // POD items are printed to order and digital services are made per order — never count them against stock.
+      if (!productId || !entry || isPrintOnDemand(productId) || isDigitalProduct(productId)) return null
       return { id: productId, quantity, initialStock: entry.stock }
     })
     .filter((entry): entry is { id: string; quantity: number; initialStock: number } => entry !== null)
@@ -540,9 +542,21 @@ async function handleCheckoutCompleted(session: Record<string, unknown>, siteOri
   const from = process.env.RESEND_FROM_EMAIL || DEFAULT_FROM_EMAIL
   const adminTo = process.env.BOOKING_NOTIFY_EMAIL || DEFAULT_NOTIFY_EMAIL
 
-  const tasks: Promise<unknown>[] = [
-    notifyEmail(resendKey, adminTo, from, adminSubject, adminText, adminHtml),
-  ]
+  // Digital services get their own emails (black thank-you + invoice for the buyer,
+  // event details for you) — only once the money has arrived. The regular order
+  // emails below are only needed when something else was bought as well.
+  const hasDigitalItems = lineItems.some(isDigitalLineItem)
+  const onlyDigital = hasDigitalItems && lineItems.every(isDigitalLineItem)
+  const tasks: Promise<unknown>[] = onlyDigital
+    ? []
+    : [notifyEmail(resendKey, adminTo, from, adminSubject, adminText, adminHtml)]
+  if (hasDigitalItems) {
+    if (session.payment_status === 'paid') {
+      tasks.push(sendDigitalOrderEmails({ session, lineItems, resendKey, from, adminTo, send: notifyEmail }))
+    } else {
+      console.log(`[stripe] ${sessionId} — digital order not paid yet (${String(session.payment_status)}), waiting for async payment.`)
+    }
+  }
 
   // Print-on-Demand: separate, detailed production order — only once the
   // money has actually arrived (delayed methods like SEPA are handled via
@@ -567,7 +581,7 @@ async function handleCheckoutCompleted(session: Record<string, unknown>, siteOri
     ? `Print-on-Demand-Artikel werden erst jetzt für dich gedruckt und anschließend versendet (ca. ${podTimes.join(' / ') || '5–10 Werktage'}). Du bekommst eine Versandbestätigung mit Tracking-Nummer.`
     : ''
 
-  if (customerEmail) {
+  if (customerEmail && !onlyDigital) {
     const customerSubject = 'Deine Bestellung bei OD COMPLAINTS'
     const customerText = [
       `Danke für deine Bestellung${customerDetails?.name ? `, ${customerDetails.name}` : ''}!`,
@@ -617,23 +631,34 @@ function claimContext(resendKey: string | undefined, siteOrigin: string) {
 }
 
 // Delayed payment (e.g. SEPA) for a shop order succeeded: now send the POD
-// production order that was held back in handleCheckoutCompleted.
+// production order and the digital-service emails that were held back in
+// handleCheckoutCompleted.
 async function handleShopAsyncPaymentSucceeded(session: Record<string, unknown>): Promise<void> {
   const sessionId = String(session.id ?? '')
   const metadata = session.metadata as Record<string, string> | undefined
-  if (metadata?.contains_pod !== 'true') return
+  const hasPod = metadata?.contains_pod === 'true'
+  const hasDigital = metadata?.contains_digital === 'true'
+  if (!hasPod && !hasDigital) return
 
   const resendKey = process.env.RESEND_API_KEY
   const stripeSecretKey = process.env.STRIPE_SECRET_KEY
   if (!resendKey || !stripeSecretKey) {
-    console.error(`[stripe] ${sessionId} — POD order paid but RESEND_API_KEY/STRIPE_SECRET_KEY missing, no production email sent!`)
+    console.error(`[stripe] ${sessionId} — order paid but RESEND_API_KEY/STRIPE_SECRET_KEY missing, no production/confirmation email sent!`)
     return
   }
   const lineItems = await fetchLineItems(sessionId, stripeSecretKey)
   const from = process.env.RESEND_FROM_EMAIL || DEFAULT_FROM_EMAIL
-  await sendPodOrderEmail({ session, lineItems, resendKey, from, to: podOrderRecipient() }).catch((error) => {
-    console.error(`[stripe] ${sessionId} — POD order email failed: ${error}`)
-  })
+  if (hasPod) {
+    await sendPodOrderEmail({ session, lineItems, resendKey, from, to: podOrderRecipient() }).catch((error) => {
+      console.error(`[stripe] ${sessionId} — POD order email failed: ${error}`)
+    })
+  }
+  if (hasDigital) {
+    const adminTo = process.env.BOOKING_NOTIFY_EMAIL || DEFAULT_NOTIFY_EMAIL
+    await sendDigitalOrderEmails({ session, lineItems, resendKey, from, adminTo, send: notifyEmail }).catch((error) => {
+      console.error(`[stripe] ${sessionId} — digital order emails failed: ${error}`)
+    })
+  }
 }
 
 export default async function handler(request: Request): Promise<Response> {
