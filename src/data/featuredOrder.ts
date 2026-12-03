@@ -82,6 +82,7 @@ export const FEATURED_ORDER: string[] = [
   'laarve-watch-goldlila',
   'iloveboobies-armband',
   'laarve-watch-schwarz',
+  'cartier-brille',
   'cuban-link-23g',
   'cuban-link-18g',
   'cuban-link-12g',
