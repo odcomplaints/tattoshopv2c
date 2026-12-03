@@ -1448,6 +1448,20 @@ export const shopItems: ShopItem[] = [
     listed: true,
   },
   {
+    id: 'cartier-brille',
+    name: 'Cartier Brille',
+    price: '870 EUR',
+    category: 'Luxury Accessoires / Brille',
+    image: '/assets/shop/cartier brille.png',
+    availability: 'available',
+    stock: 1,
+    description: 'Randlose Cartier Brille mit silberfarbenem Metallgestell und C-Décor an den Scharnieren.',
+    details: ['Marke: Cartier', 'Rahmen: randlos, silberfarben', 'Bügel mit Cartier-Gravur'],
+    color: 'silber',
+    listed: true,
+    moodImages: ['/assets/shop/cartier brille2.png', '/assets/shop/cartier brille 3.png'],
+  },
+  {
     // Digital service, see src/data/digitalProducts.ts. Last in the array and not in FEATURED_ORDER, so it sits at the very end of the shop.
     id: 'techno-flyer-video',
     name: 'Techno Flyer (Video)',

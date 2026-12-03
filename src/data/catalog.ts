@@ -32,6 +32,7 @@ export const catalog: Record<string, CatalogEntry> = {
   'pod-tee-06': { id: 'pod-tee-06', name: 'THC Tee', priceCents: 3900, currency: 'eur', available: true, stock: 999 },
   // Digital service — no real stock; see src/data/digitalProducts.ts
   'techno-flyer-video': { id: 'techno-flyer-video', name: 'Techno Flyer (Video)', priceCents: 5000, currency: 'eur', available: true, stock: 999 },
+  'cartier-brille': { id: 'cartier-brille', name: 'Cartier Brille', priceCents: 87000, currency: 'eur', available: true, stock: 1 },
   'bape-shark-glow': { id: 'bape-shark-glow', name: 'Bape Shark Glow in the Dark', priceCents: 44000, currency: 'eur', available: true, stock: 1 },
   'bape-shark-lila': { id: 'bape-shark-lila', name: 'Bape Shark Hoodie Lila', priceCents: 45000, currency: 'eur', available: true, stock: 1 },
   'bape-shark-mickey': { id: 'bape-shark-mickey', name: 'Bape Shark × Mickey Mouse', priceCents: 62000, currency: 'eur', available: true, stock: 1 },
