@@ -66,6 +66,11 @@ export const work: Work[] = [
   { id: 'spine', title: 'Spine', date: new Date('2026-11-29'), style: 'Tribal', bodyPart: 'Flash design', image: '/assets/work/spine.png' },
   { id: 'bramble', title: 'Bramble', date: new Date('2026-11-29'), style: 'Tribal', bodyPart: 'Flash design', image: '/assets/work/bramble.png' },
   { id: 'hook', title: 'Hook', date: new Date('2026-11-29'), style: 'Tribal', bodyPart: 'Flash design', image: '/assets/work/hook.png' },
+  { id: 'sigil-cipher', title: 'Cipher', date: new Date('2026-12-02'), style: 'Sigil', bodyPart: 'Flash design', image: '/assets/work/sigil-809830.png' },
+  { id: 'sigil-rune', title: 'Rune', date: new Date('2026-12-02'), style: 'Sigil', bodyPart: 'Flash design', image: '/assets/work/sigil-852530.png' },
+  { id: 'sigil-thicket', title: 'Thicket', date: new Date('2026-12-09'), style: 'Sigil', bodyPart: 'Flash design', image: '/assets/work/sigil-organisch-1.png' },
+  { id: 'sigil-snare', title: 'Snare', date: new Date('2026-12-09'), style: 'Sigil', bodyPart: 'Flash design', image: '/assets/work/sigil-organisch-2.png' },
+  { id: 'sigil-tendril', title: 'Tendril', date: new Date('2026-12-09'), style: 'Sigil', bodyPart: 'Flash design', image: '/assets/work/sigil-organisch-3.png' },
   // Hidden: Aftermath, Ashes, Reverie, Fracture
   // { title: 'Aftermath', date: new Date('2026-09-22'), style: 'Blackwork', bodyPart: 'Forearm', image: '/assets/work/img-8229.png', zoom: 1.5 },
   // { title: 'Ashes', date: new Date('2026-09-30'), style: 'Blackwork', bodyPart: 'Forearm', image: '/assets/work/img-8367.png', zoom: 1.5 },
@@ -82,3 +87,30 @@ export const work: Work[] = [
 ]
 
 export const newestWork = [...work].sort((first, second) => second.date.getTime() - first.date.getTime())
+
+/**
+ * Gallery order for /work: every style is spread evenly over the whole grid instead of
+ * clustering by date. Each piece gets a position (index + 0.5) / count within its style
+ * (newest first), shifted slightly per style so styles don't line up; the list is sorted by
+ * that, then neighbours of the same style are swapped apart where possible. Deterministic,
+ * so the order is stable between visits, and new entries are mixed in automatically.
+ */
+export const mixedWork: Work[] = (() => {
+  const groups = new Map<string, Work[]>()
+  for (const entry of newestWork) groups.set(entry.style, [...(groups.get(entry.style) ?? []), entry])
+  const styles = [...groups.keys()]
+  const placed = styles.flatMap((style, styleIndex) => {
+    const items = groups.get(style)!
+    const shift = (styleIndex / styles.length - 0.5) / items.length
+    return items.map((entry, index) => ({ entry, key: (index + 0.5) / items.length + shift * 0.5 }))
+  })
+  const result = placed.sort((a, b) => a.key - b.key).map((item) => item.entry)
+  for (let i = 1; i < result.length; i++) {
+    if (result[i].style !== result[i - 1].style) continue
+    const swap = result.findIndex(
+      (other, j) => j > i && other.style !== result[i].style && result[j - 1].style !== result[i].style && result[j + 1]?.style !== result[i].style,
+    )
+    if (swap !== -1) [result[i], result[swap]] = [result[swap], result[i]]
+  }
+  return result
+})()

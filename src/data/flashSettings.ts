@@ -13,3 +13,18 @@ export const flashSettings: FlashSettings = {
   ],
   "head": "/flashes/tribal__09.png"
 }
+
+export type Flash = {
+  id: string
+  title: string
+  image: string
+  style: string
+}
+
+export const sigils: Flash[] = [
+  { id: 'sigil-veiled', title: 'Veiled', image: '/assets/work/sigil-694106.png', style: 'Sigil' },
+  { id: 'sigil-arc', title: 'Arc', image: '/assets/work/sigil-746478.png', style: 'Sigil' },
+  { id: 'sigil-cipher', title: 'Cipher', image: '/assets/work/sigil-809830.png', style: 'Sigil' },
+  { id: 'sigil-rune', title: 'Rune', image: '/assets/work/sigil-852530.png', style: 'Sigil' },
+  { id: 'sigil-mark', title: 'Mark', image: '/assets/work/sigil-892125.png', style: 'Sigil' },
+]
