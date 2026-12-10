@@ -4,7 +4,8 @@
 //
 // Originals that are still requested from outside the app are kept:
 //   - favicons (index.html)
-//   - /flashes/* (booking reference + mail links point to the original file)
+//   - every flash on /styles (src/data/tattooStyles.ts) and /flashes/*: the
+//     booking reference and the email request link point to the original file
 //   - shop product images (Stripe Checkout shows them via their URL, see
 //     scripts/sync-stripe-products.ts) — downscaled to MAX_STRIPE_WIDTH
 // Files that are not in the image manifest (claims ZIPs, PDFs, email assets,
@@ -22,7 +23,10 @@ const shopSource = await readFile('src/data/shop.ts', 'utf8')
 // Only the main `image:` of each shop item is sent to Stripe; mood images are not.
 const shopImages = new Set([...shopSource.matchAll(/^\s*image:\s*'([^']+)'/gm)].map((match) => match[1]))
 
-const keep = (key) => key.startsWith('/favicon') || key.startsWith('/flashes/')
+const flashSource = await readFile('src/data/tattooStyles.ts', 'utf8')
+const flashImages = new Set([...flashSource.matchAll(/src:\s*'([^']+)'/g)].map((match) => decodeURI(match[1])))
+
+const keep = (key) => key.startsWith('/favicon') || key.startsWith('/flashes/') || flashImages.has(key)
 
 let sharp
 try {
