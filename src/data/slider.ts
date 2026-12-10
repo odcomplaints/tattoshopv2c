@@ -20,7 +20,7 @@ export type SliderItem = {
 
 export const sliderImages: SliderItem[] = [
   { title: 'Briar', date: new Date('2026-11-04'), style: 'Tribal', bodyPart: 'Flash design', image: '/assets/work/IMG_8542%201.png' },
-  { title: 'Low Tide', date: new Date('2026-05-30'), style: 'Fineline', bodyPart: 'Upper arm', image: '/assets/slider/low-tide.png' },
-  { title: 'Still Life', date: new Date('2026-03-07'), style: 'Blackwork', bodyPart: 'Thigh', image: '/assets/slider/still-life.png' },
+  { title: 'Thicket', date: new Date('2026-12-09'), style: 'Sigil', bodyPart: 'Flash design', image: '/assets/work/sigil-organisch-1.png' },
+  { title: 'Snare', date: new Date('2026-12-09'), style: 'Sigil', bodyPart: 'Flash design', image: '/assets/work/sigil-organisch-2.png' },
   { title: 'Ethereal', date: new Date('2026-11-20'), style: 'Fineline', bodyPart: 'Full body', image: '/assets/work/IMG_8999%201.png' },
 ]
