@@ -6,6 +6,43 @@ import type { InfiniteMenuItem } from '../components/InfiniteMenu'
 import { moodboardImages } from '../data/tattooStyles'
 import { flashSettings } from '../data/flashSettings'
 import { responsiveImage } from '../lib/image'
+import { useLanguage } from '../context/LanguageContext'
+import type { Language } from '../i18n/translations'
+
+const FLASH_COPY: Record<Language, {
+  empty: string
+  back: string
+  close: string
+  hitMeUp: string
+  useAsReference: string
+  emailButton: string
+  bookButton: string
+  mailSubject: (title: string) => string
+  mailBody: (url: string) => string
+}> = {
+  en: {
+    empty: 'No flash designs available right now.',
+    back: 'Back',
+    close: 'Close',
+    hitMeUp: 'Hit me up!',
+    useAsReference: 'Use this design as a reference',
+    emailButton: 'Request via email',
+    bookButton: 'Book an appointment',
+    mailSubject: (title) => `Flash design request${title ? `: ${title}` : ''}`,
+    mailBody: (url) => `Hi, I'm interested in this flash design:\n${url}\n\nMy ideas:\n`,
+  },
+  de: {
+    empty: 'Zurzeit sind keine Flash-Motive verfügbar.',
+    back: 'Zurück',
+    close: 'Schließen',
+    hitMeUp: 'Hit me up!',
+    useAsReference: 'Dieses Design als Referenz verwenden',
+    emailButton: 'Anfrage per E-Mail',
+    bookButton: 'Direkt Termin buchen',
+    mailSubject: (title) => `Anfrage zu Flash-Design${title ? `: ${title}` : ''}`,
+    mailBody: (url) => `Hi, ich interessiere mich für dieses Flash-Design:\n${url}\n\nMeine Wunschvorstellungen:\n`,
+  },
+}
 
 const INTRO_TEXT = 'A growing collection of designs, flashes and references.'
 const TYPE_SPEED_MS = 35
@@ -15,6 +52,8 @@ const STUDIO_EMAIL = 'od.complaints@gmail.com'
 
 export function StylesPage() {
   const navigate = useNavigate()
+  const { language } = useLanguage()
+  const copy = FLASH_COPY[language]
   const [introText, setIntroText] = useState('')
   const [introVisible, setIntroVisible] = useState(false)
   const [showIntro, setShowIntro] = useState(false)
@@ -96,7 +135,7 @@ export function StylesPage() {
 
         {menuItems.length === 0 && (
           <p className="absolute inset-0 flex items-center justify-center px-6 text-center text-sm text-neutral-300">
-            Zurzeit sind keine Flash-Motive verfügbar.
+            {copy.empty}
           </p>
         )}
 
@@ -110,12 +149,13 @@ export function StylesPage() {
                   onClick={() => setSelectedItem(menuItem)}
                   className="group relative aspect-square overflow-hidden bg-neutral-950"
                 >
+                  {/* mix-blend-lighten: inverted white backgrounds (#000) take on the page black, like transparent flashes. */}
                   <img
                     {...responsiveImage(menuItem.image, '(min-width: 1024px) 330px, 33vw')}
                     alt={menuItem.title ?? ''}
                     loading="lazy"
                     decoding="async"
-                    className="h-full w-full object-cover [filter:invert(1)_brightness(1.1)] transition-transform duration-200 group-hover:scale-105"
+                    className="h-full w-full object-cover mix-blend-lighten [filter:invert(1)_brightness(1.1)] transition-transform duration-200 group-hover:scale-105"
                   />
                 </button>
               ))}
@@ -132,10 +172,10 @@ export function StylesPage() {
               navigate('/')
             }
           }}
-          aria-label="Zurück"
+          aria-label={copy.back}
           className="absolute left-5 top-5 z-30 flex items-center gap-2 text-xs uppercase tracking-widest text-neutral-100 transition-colors hover:text-accent sm:left-8 sm:top-8"
         >
-          <span aria-hidden="true">&larr;</span> Zurück
+          <span aria-hidden="true">&larr;</span> {copy.back}
         </button>
 
         {menuVisible && (
@@ -171,25 +211,25 @@ export function StylesPage() {
               <img
                 {...responsiveImage(selectedItem.image, '336px')}
                 alt=""
-                className="max-h-[40vh] w-full object-contain [filter:invert(1)_brightness(1.1)]"
+                className="max-h-[40vh] w-full object-contain mix-blend-lighten [filter:invert(1)_brightness(1.1)]"
               />
               <div>
-                <p className="text-lg font-black uppercase tracking-widest text-accent">Hit me up!</p>
+                <p className="text-lg font-black uppercase tracking-widest text-accent">{copy.hitMeUp}</p>
                 <p className="mt-2 text-xs uppercase tracking-widest text-neutral-400">
-                  Dieses Design als Referenz verwenden
+                  {copy.useAsReference}
                 </p>
               </div>
 
               <div className="flex w-full flex-col gap-3">
                 <a
                   href={`mailto:${STUDIO_EMAIL}?subject=${encodeURIComponent(
-                    `Anfrage zu Flash-Design${selectedItem.title ? `: ${selectedItem.title}` : ''}`,
+                    copy.mailSubject(selectedItem.title ?? ''),
                   )}&body=${encodeURIComponent(
-                    `Hi, ich interessiere mich für dieses Flash-Design:\n${new URL(selectedItem.image, window.location.origin).href}\n\nMeine Wunschvorstellungen:\n`,
+                    copy.mailBody(new URL(selectedItem.image, window.location.origin).href),
                   )}`}
                   className="w-full border border-accent px-5 py-3 text-xs uppercase tracking-widest text-neutral-100 transition-colors hover:border-neutral-100"
                 >
-                  Anfrage per E-Mail
+                  {copy.emailButton}
                 </a>
                 <button
                   type="button"
@@ -200,14 +240,14 @@ export function StylesPage() {
                   }
                   className="w-full border border-neutral-700 px-5 py-3 text-xs uppercase tracking-widest text-neutral-100 transition-colors hover:border-neutral-100"
                 >
-                  Direkt Termin buchen
+                  {copy.bookButton}
                 </button>
               </div>
 
               <button
                 type="button"
                 onClick={() => setSelectedItem(null)}
-                aria-label="Schließen"
+                aria-label={copy.close}
                 className="absolute -right-3 -top-3 flex h-8 w-8 items-center justify-center rounded-full border border-neutral-700 bg-neutral-950 text-lg leading-none text-neutral-100 transition-colors hover:text-accent"
               >
                 &times;
