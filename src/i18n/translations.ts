@@ -183,8 +183,8 @@ export const translations: Record<Language, TranslationShape> = {
         title: 'Time & budget',
         description: 'Every project is quoted individually. These ranges offer a first orientation and do not replace a personal quote.',
         prices: [
-          { label: 'Small motifs', price: 'from 180 EUR' },
-          { label: 'Medium projects', price: '400-600 EUR' },
+          { label: 'Small motifs', price: 'from 160 EUR' },
+          { label: 'Medium projects', price: '300–600 EUR' },
           { label: 'Large work', price: 'on request' },
           { label: 'Day session', price: 'by arrangement' },
         ],
@@ -383,8 +383,8 @@ export const translations: Record<Language, TranslationShape> = {
         title: 'Zeit & Budget',
         description: 'Jedes Projekt erhält ein individuelles Angebot. Diese Richtwerte dienen zur ersten Orientierung und ersetzen kein persönliches Angebot.',
         prices: [
-          { label: 'Kleine Motive', price: 'ab 180 EUR' },
-          { label: 'Mittlere Projekte', price: '400–600 EUR' },
+          { label: 'Kleine Motive', price: 'ab 160 EUR' },
+          { label: 'Mittlere Projekte', price: '300–600 EUR' },
           { label: 'Größere Arbeiten', price: 'auf Anfrage' },
           { label: 'Tagessitzung', price: 'nach Vereinbarung' },
         ],
