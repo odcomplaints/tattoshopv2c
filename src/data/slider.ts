@@ -21,6 +21,6 @@ export type SliderItem = {
 export const sliderImages: SliderItem[] = [
   { title: 'Thicket', date: new Date('2026-12-09'), style: 'Sigil', bodyPart: 'Flash design', image: '/assets/work/sigil-organisch-1.png' },
   { title: 'Briar', date: new Date('2026-11-04'), style: 'Tribal', bodyPart: 'Flash design', image: '/assets/work/IMG_8542%201.png' },
-  { title: 'Snare', date: new Date('2026-12-09'), style: 'Sigil', bodyPart: 'Flash design', image: '/assets/work/sigil-organisch-2.png' },
+  { title: 'Splinter', date: new Date('2026-12-10'), style: 'Neo-Tribal', bodyPart: 'Flash design', image: '/assets/work/neotribal-767985.png' },
   { title: 'Ethereal', date: new Date('2026-11-20'), style: 'Fineline', bodyPart: 'Full body', image: '/assets/work/IMG_8999%201.png' },
 ]
