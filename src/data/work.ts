@@ -55,10 +55,8 @@ const RELIC_CLAIM = claimWithZip('relic-pn8e4racyx26d19i')
 
 export const work: Work[] = [
   { id: 'night-bloom', title: 'Night Bloom', date: new Date('2026-06-18'), style: 'Blackwork', bodyPart: 'Forearm', image: '/assets/work/1.png' },
-  { id: 'low-tide', title: 'Low Tide', date: new Date('2026-05-30'), style: 'Fineline', bodyPart: 'Upper arm', image: '/assets/work/2.png' },
   { id: 'relic', title: 'Relic', date: new Date('2026-09-07'), style: 'Blackwork', bodyPart: 'Calf', image: '/assets/work/img-7984.png', zoom: 1.5, claim: RELIC_CLAIM },
   { id: 'briar', title: 'Briar', date: new Date('2026-11-04'), style: 'Tribal', bodyPart: 'Flash design', image: '/assets/work/IMG_8542%201.png', claim: BRIAR_CLAIM },
-  { id: 'watchful', title: 'Watchful', date: new Date('2026-11-04'), style: 'Tribal', bodyPart: 'Flash design', image: '/assets/work/IMG_8590%201.png' },
   { id: 'thorn', title: 'Thorn', date: new Date('2026-11-04'), style: 'Tribal', bodyPart: 'Flash design', image: '/assets/work/IMG_8767%201.png', claim: THORN_CLAIM },
   { id: 'ethereal', title: 'Ethereal', date: new Date('2026-11-20'), style: 'Fineline', bodyPart: 'Full body', image: '/assets/work/IMG_8999%201.png' },
   { id: 'mirage', title: 'Mirage', date: new Date('2026-11-20'), style: 'Blackwork', bodyPart: 'Full body', image: '/assets/work/IMG_8999%202.png', claim: MIRAGE_CLAIM },
@@ -66,11 +64,8 @@ export const work: Work[] = [
   { id: 'spine', title: 'Spine', date: new Date('2026-11-29'), style: 'Tribal', bodyPart: 'Flash design', image: '/assets/work/spine.png' },
   { id: 'bramble', title: 'Bramble', date: new Date('2026-11-29'), style: 'Tribal', bodyPart: 'Flash design', image: '/assets/work/bramble.png' },
   { id: 'hook', title: 'Hook', date: new Date('2026-11-29'), style: 'Tribal', bodyPart: 'Flash design', image: '/assets/work/hook.png' },
-  { id: 'sigil-cipher', title: 'Cipher', date: new Date('2026-12-02'), style: 'Sigil', bodyPart: 'Flash design', image: '/assets/work/sigil-809830.png' },
   { id: 'sigil-rune', title: 'Rune', date: new Date('2026-12-02'), style: 'Sigil', bodyPart: 'Flash design', image: '/assets/work/sigil-852530.png' },
   { id: 'sigil-thicket', title: 'Thicket', date: new Date('2026-12-09'), style: 'Sigil', bodyPart: 'Flash design', image: '/assets/work/sigil-organisch-1.png' },
-  { id: 'sigil-snare', title: 'Snare', date: new Date('2026-12-09'), style: 'Sigil', bodyPart: 'Flash design', image: '/assets/work/sigil-organisch-2.png' },
-  { id: 'sigil-tendril', title: 'Tendril', date: new Date('2026-12-09'), style: 'Sigil', bodyPart: 'Flash design', image: '/assets/work/sigil-organisch-3.png' },
   { id: 'neotribal-splinter', title: 'Splinter', date: new Date('2026-12-10'), style: 'Neo-Tribal', bodyPart: 'Flash design', image: '/assets/work/neotribal-767985.png' },
   { id: 'neotribal-barb', title: 'Barb', date: new Date('2026-12-10'), style: 'Neo-Tribal', bodyPart: 'Flash design', image: '/assets/work/neotribal-767989.png' },
   { id: 'neotribal-shard', title: 'Shard', date: new Date('2026-12-10'), style: 'Neo-Tribal', bodyPart: 'Flash design', image: '/assets/work/neotribal-767993.png' },
