@@ -19,8 +19,9 @@ export type SliderItem = {
 }
 
 export const sliderImages: SliderItem[] = [
-  { title: 'Shard', date: new Date('2026-12-10'), style: 'Neo-Tribal', bodyPart: 'Flash design', image: '/assets/work/neotribal-767993.png' },
-  { title: 'Briar', date: new Date('2026-11-04'), style: 'Tribal', bodyPart: 'Flash design', image: '/assets/work/IMG_8542%201.png' },
-  { title: 'Splinter', date: new Date('2026-12-10'), style: 'Neo-Tribal', bodyPart: 'Flash design', image: '/assets/work/neotribal-767985.png' },
-  { title: 'Ethereal', date: new Date('2026-11-20'), style: 'Fineline', bodyPart: 'Full body', image: '/assets/work/IMG_8999%201.png' },
+  { title: 'Vein', date: new Date('2026-12-12'), style: 'Neo-Tribal', bodyPart: 'Forearm', image: '/assets/slider/neotribal-vein.png' },
+  { title: 'Coil', date: new Date('2026-12-12'), style: 'Neo-Tribal', bodyPart: 'Flash design', image: '/assets/slider/neotribal-coil.png' },
+  { title: 'Snarl', date: new Date('2026-12-12'), style: 'Neo-Tribal', bodyPart: 'Forearm', image: '/assets/slider/neotribal-snarl.png' },
+  { title: 'Hex', date: new Date('2026-12-12'), style: 'Neo-Tribal', bodyPart: 'Forearm', image: '/assets/slider/neotribal-hex.png' },
+  { title: 'Strand', date: new Date('2026-12-12'), style: 'Neo-Tribal', bodyPart: 'Flash design', image: '/assets/slider/neotribal-strand.png' },
 ]
