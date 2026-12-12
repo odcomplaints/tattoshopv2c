@@ -8,6 +8,7 @@
 export type MoodboardImage = { src: string; alt?: string }
 
 export const moodboardImages: MoodboardImage[] = [
+  { src: '/Neotribals/neotribal-strand.png', alt: 'Neo-Tribal: Strand' },
   { src: '/flashes/flash-29.png', alt: 'Flash 29' },
   { src: '/assets/work/sigil-694106.png', alt: 'Sigil: Veiled' },
   { src: '/flashes/tribal__01.png', alt: 'Flash 01' },
@@ -15,6 +16,7 @@ export const moodboardImages: MoodboardImage[] = [
   { src: '/flashes/flash-25.png', alt: 'Flash 25' },
   { src: '/assets/work/sigil-746478.png', alt: 'Sigil: Arc' },
   { src: '/flashes/tribal__02.png', alt: 'Flash 02' },
+  { src: '/Neotribals/neotribal-vein.png', alt: 'Neo-Tribal: Vein' },
   { src: '/Neotribals/sigil-767989-geometrisch.png', alt: 'Neo-Tribal: Barb' },
   { src: '/flashes/flash-26.png', alt: 'Flash 26' },
   { src: '/assets/work/sigil-809830.png', alt: 'Sigil: Cipher' },
@@ -22,6 +24,7 @@ export const moodboardImages: MoodboardImage[] = [
   { src: '/Neotribals/sigil-767993-geometrisch.png', alt: 'Neo-Tribal: Shard' },
   { src: '/flashes/babaaflash.png', alt: 'Flash 34' },
   { src: '/assets/work/sigil-852530.png', alt: 'Sigil: Rune' },
+  { src: '/Neotribals/neotribal-coil.png', alt: 'Neo-Tribal: Coil' },
   { src: '/flashes/tribal__06.png', alt: 'Flash 06' },
   { src: '/Neotribals/sigil-768018-geometrisch.png', alt: 'Neo-Tribal: Spire' },
   { src: '/flashes/flash-27.png', alt: 'Flash 27' },
@@ -29,6 +32,7 @@ export const moodboardImages: MoodboardImage[] = [
   { src: '/assets/work/sigil-892125.png', alt: 'Sigil: Mark' },
   { src: '/Neotribals/sigil-768032-geometrisch.png', alt: 'Neo-Tribal: Hollow' },
   { src: '/flashes/flash-28.png', alt: 'Flash 28' },
+  { src: '/Neotribals/neotribal-snarl.png', alt: 'Neo-Tribal: Snarl' },
   { src: '/flashes/tribal__09.png', alt: 'Flash 09' },
   { src: '/flashes/geilerflash.png', alt: 'Flash 35' },
   { src: '/Neotribals/sigil-768050-geometrisch.png', alt: 'Neo-Tribal: Lattice' },
@@ -36,6 +40,7 @@ export const moodboardImages: MoodboardImage[] = [
   { src: '/flashes/flash-30.png', alt: 'Flash 30' },
   { src: '/flashes/tribal__11.png', alt: 'Flash 11' },
   { src: '/Neotribals/sigil-768052-geometrisch.png', alt: 'Neo-Tribal: Sliver' },
+  { src: '/Neotribals/neotribal-hex.png', alt: 'Neo-Tribal: Hex' },
   { src: '/flashes/megaflash.png', alt: 'Flash 36' },
   { src: '/flashes/tribal__12.png', alt: 'Flash 12' },
   { src: '/flashes/flash-13.png', alt: 'Flash 13' },

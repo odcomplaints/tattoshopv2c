@@ -11,7 +11,7 @@ export const flashSettings: FlashSettings = {
     "/flashes/flash-31.png",
     "/flashes/flash-32.png"
   ],
-  "head": "/flashes/tribal__09.png"
+  "head": "/Neotribals/neotribal-strand.png"
 }
 
 export type Flash = {

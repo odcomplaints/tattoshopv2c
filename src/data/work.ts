@@ -79,6 +79,11 @@ export const work: Work[] = [
   { id: 'neotribal-lattice', title: 'Lattice', date: new Date('2026-12-10'), style: 'Neo-Tribal', bodyPart: 'Flash design', image: '/assets/work/neotribal-768050.png' },
   { id: 'neotribal-sliver', title: 'Sliver', date: new Date('2026-12-10'), style: 'Neo-Tribal', bodyPart: 'Flash design', image: '/assets/work/neotribal-768052.png' },
   { id: 'neotribal-totem', title: 'Totem', date: new Date('2026-12-10'), style: 'Neo-Tribal', bodyPart: 'Flash design', image: '/assets/work/neotribal-768078.png' },
+  { id: 'neotribal-vein', title: 'Vein', date: new Date('2026-12-12'), style: 'Neo-Tribal', bodyPart: 'Forearm', image: '/assets/work/neotribal-vein.png' },
+  { id: 'neotribal-coil', title: 'Coil', date: new Date('2026-12-12'), style: 'Neo-Tribal', bodyPart: 'Flash design', image: '/assets/work/neotribal-coil.png' },
+  { id: 'neotribal-snarl', title: 'Snarl', date: new Date('2026-12-12'), style: 'Neo-Tribal', bodyPart: 'Forearm', image: '/assets/work/neotribal-snarl.png' },
+  { id: 'neotribal-hex', title: 'Hex', date: new Date('2026-12-12'), style: 'Neo-Tribal', bodyPart: 'Forearm', image: '/assets/work/neotribal-hex.png' },
+  { id: 'neotribal-strand', title: 'Strand', date: new Date('2026-12-12'), style: 'Neo-Tribal', bodyPart: 'Flash design', image: '/assets/work/neotribal-strand.png' },
   // Hidden: Aftermath, Ashes, Reverie, Fracture
   // { title: 'Aftermath', date: new Date('2026-09-22'), style: 'Blackwork', bodyPart: 'Forearm', image: '/assets/work/img-8229.png', zoom: 1.5 },
   // { title: 'Ashes', date: new Date('2026-09-30'), style: 'Blackwork', bodyPart: 'Forearm', image: '/assets/work/img-8367.png', zoom: 1.5 },
@@ -98,27 +103,32 @@ export const newestWork = [...work].sort((first, second) => second.date.getTime(
 
 /**
  * Gallery order for /work: every style is spread evenly over the whole grid instead of
- * clustering by date. Each piece gets a position (index + 0.5) / count within its style
- * (newest first), shifted slightly per style so styles don't line up; the list is sorted by
- * that, then neighbours of the same style are swapped apart where possible. Deterministic,
- * so the order is stable between visits, and new entries are mixed in automatically.
+ * clustering by date. Each piece gets a target position (index + 0.5) / count within its
+ * style (newest first); the grid is filled one slot at a time with the piece whose target
+ * comes first, skipping the style just placed. A style that would otherwise run out of room
+ * to stay separated goes first. Deterministic, so the order is stable between visits, and
+ * new entries are mixed in automatically.
  */
 export const mixedWork: Work[] = (() => {
-  const groups = new Map<string, Work[]>()
-  for (const entry of newestWork) groups.set(entry.style, [...(groups.get(entry.style) ?? []), entry])
-  const styles = [...groups.keys()]
-  const placed = styles.flatMap((style, styleIndex) => {
-    const items = groups.get(style)!
-    const shift = (styleIndex / styles.length - 0.5) / items.length
-    return items.map((entry, index) => ({ entry, key: (index + 0.5) / items.length + shift * 0.5 }))
-  })
-  const result = placed.sort((a, b) => a.key - b.key).map((item) => item.entry)
-  for (let i = 1; i < result.length; i++) {
-    if (result[i].style !== result[i - 1].style) continue
-    const swap = result.findIndex(
-      (other, j) => j > i && other.style !== result[i].style && result[j - 1].style !== result[i].style && result[j + 1]?.style !== result[i].style,
-    )
-    if (swap !== -1) [result[i], result[swap]] = [result[swap], result[i]]
+  const queues = new Map<string, Array<{ entry: Work; key: number }>>()
+  const styles = [...new Set(newestWork.map((entry) => entry.style))]
+  for (const [styleIndex, style] of styles.entries()) {
+    const items = newestWork.filter((entry) => entry.style === style)
+    const shift = ((styleIndex / styles.length - 0.5) / items.length) * 0.5
+    queues.set(style, items.map((entry, index) => ({ entry, key: (index + 0.5) / items.length + shift })))
+  }
+  const result: Work[] = []
+  let previous = ''
+  while (result.length < newestWork.length) {
+    const left = newestWork.length - result.length
+    const open = [...queues.entries()].filter(([, queue]) => queue.length > 0)
+    // A style with more than half of the remaining slots must go now, or it ends up in pairs.
+    const urgent = open.find(([style, queue]) => style !== previous && queue.length * 2 > left)
+    const allowed = open.filter(([style]) => style !== previous)
+    const pool = urgent ? [urgent] : allowed.length ? allowed : open
+    const [style, queue] = pool.reduce((best, current) => (current[1][0].key < best[1][0].key ? current : best))
+    result.push(queue.shift()!.entry)
+    previous = style
   }
   return result
 })()
