@@ -21,7 +21,7 @@ export type SliderItem = {
 export const sliderImages: SliderItem[] = [
   { title: 'Vein', date: new Date('2026-12-12'), style: 'Neo-Tribal', bodyPart: 'Forearm', image: '/assets/slider/neotribal-vein.png' },
   { title: 'Coil', date: new Date('2026-12-12'), style: 'Neo-Tribal', bodyPart: 'Flash design', image: '/assets/slider/neotribal-coil.png' },
-  { title: 'Snarl', date: new Date('2026-12-12'), style: 'Neo-Tribal', bodyPart: 'Forearm', image: '/assets/slider/neotribal-snarl.png' },
-  { title: 'Hex', date: new Date('2026-12-12'), style: 'Neo-Tribal', bodyPart: 'Forearm', image: '/assets/slider/neotribal-hex.png' },
   { title: 'Strand', date: new Date('2026-12-12'), style: 'Neo-Tribal', bodyPart: 'Flash design', image: '/assets/slider/neotribal-strand.png' },
+  { title: 'Hex', date: new Date('2026-12-12'), style: 'Neo-Tribal', bodyPart: 'Forearm', image: '/assets/slider/neotribal-hex.png' },
+  { title: 'Snarl', date: new Date('2026-12-12'), style: 'Neo-Tribal', bodyPart: 'Forearm', image: '/assets/slider/neotribal-snarl.png' },
 ]
