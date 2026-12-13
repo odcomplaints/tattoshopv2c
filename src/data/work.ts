@@ -65,7 +65,6 @@ export const work: Work[] = [
   { id: 'bramble', title: 'Bramble', date: new Date('2026-11-29'), style: 'Tribal', bodyPart: 'Flash design', image: '/assets/work/bramble.png' },
   { id: 'hook', title: 'Hook', date: new Date('2026-11-29'), style: 'Tribal', bodyPart: 'Flash design', image: '/assets/work/hook.png' },
   { id: 'sigil-rune', title: 'Rune', date: new Date('2026-12-02'), style: 'Sigil', bodyPart: 'Flash design', image: '/assets/work/sigil-852530.png' },
-  { id: 'sigil-thicket', title: 'Thicket', date: new Date('2026-12-09'), style: 'Sigil', bodyPart: 'Flash design', image: '/assets/work/sigil-organisch-1.png' },
   { id: 'neotribal-splinter', title: 'Splinter', date: new Date('2026-12-10'), style: 'Neo-Tribal', bodyPart: 'Flash design', image: '/assets/work/neotribal-767985.png' },
   { id: 'neotribal-barb', title: 'Barb', date: new Date('2026-12-10'), style: 'Neo-Tribal', bodyPart: 'Flash design', image: '/assets/work/neotribal-767989.png' },
   { id: 'neotribal-shard', title: 'Shard', date: new Date('2026-12-10'), style: 'Neo-Tribal', bodyPart: 'Flash design', image: '/assets/work/neotribal-767993.png' },
@@ -78,9 +77,8 @@ export const work: Work[] = [
   { id: 'neotribal-snarl', title: 'Snarl', date: new Date('2026-12-12'), style: 'Neo-Tribal', bodyPart: 'Forearm', image: '/assets/work/neotribal-snarl.png' },
   { id: 'neotribal-hex', title: 'Hex', date: new Date('2026-12-12'), style: 'Neo-Tribal', bodyPart: 'Forearm', image: '/assets/work/neotribal-hex.png' },
   { id: 'neotribal-strand', title: 'Strand', date: new Date('2026-12-12'), style: 'Neo-Tribal', bodyPart: 'Flash design', image: '/assets/work/neotribal-strand.png' },
-  { id: 'neotribal-knot', title: 'Knot', date: new Date('2026-12-13'), style: 'Neo-Tribal', bodyPart: 'Flash design', image: '/assets/work/neotribal-knot.png' },
-  { id: 'neotribal-husk', title: 'Husk', date: new Date('2026-12-13'), style: 'Neo-Tribal', bodyPart: 'Flash design', image: '/assets/work/neotribal-husk.png' },
   { id: 'neotribal-wisp', title: 'Wisp', date: new Date('2026-12-13'), style: 'Neo-Tribal', bodyPart: 'Flash design', image: '/assets/work/neotribal-wisp.png' },
+  { id: 'neotribal-fang', title: 'Fang', date: new Date('2026-12-13'), style: 'Neo-Tribal', bodyPart: 'Flash design', image: '/assets/work/neotribal-fang.png' },
   // Hidden: Aftermath, Ashes, Reverie, Fracture
   // { title: 'Aftermath', date: new Date('2026-09-22'), style: 'Blackwork', bodyPart: 'Forearm', image: '/assets/work/img-8229.png', zoom: 1.5 },
   // { title: 'Ashes', date: new Date('2026-09-30'), style: 'Blackwork', bodyPart: 'Forearm', image: '/assets/work/img-8367.png', zoom: 1.5 },
