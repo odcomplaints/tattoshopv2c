@@ -9,7 +9,13 @@ export const flashSettings: FlashSettings = {
     "/flashes/flash-14.png",
     "/flashes/flash-15.png",
     "/flashes/flash-31.png",
-    "/flashes/flash-32.png"
+    "/flashes/flash-32.png",
+    "/flashes/flash-30.png",
+    "/flashes/tribal__06.png",
+    "/flashes/babaaflash.png",
+    "/flashes/flash-33.png",
+    "/flashes/flash-25.png",
+    "/flashes/flash-29.png"
   ],
   "head": "/Neotribals/neotribal-strand.png"
 }
