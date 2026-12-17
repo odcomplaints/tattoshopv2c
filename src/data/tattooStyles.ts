@@ -9,6 +9,7 @@ export type MoodboardImage = { src: string; alt?: string }
 
 export const moodboardImages: MoodboardImage[] = [
   { src: '/Neotribals/neotribal-strand.png', alt: 'Neo-Tribal: Strand' },
+  { src: '/flashes/neuerMainy.png', alt: 'Neo-Tribal: Bramble' },
   { src: '/flashes/flash-29.png', alt: 'Flash 29' },
   { src: '/assets/work/sigil-694106.png', alt: 'Sigil: Veiled' },
   { src: '/flashes/tribal__01.png', alt: 'Flash 01' },

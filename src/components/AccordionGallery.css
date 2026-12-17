@@ -150,10 +150,9 @@ button.ag-panel {
 @media (max-width: 520px) {
   .accordion-gallery {
     perspective: none;
-    height: 300px !important;
   }
   .ag-panel {
-    min-width: 36px;
+    min-width: 24px;
     transform: none !important;
   }
 }

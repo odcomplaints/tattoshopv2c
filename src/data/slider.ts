@@ -18,12 +18,11 @@ export type SliderItem = {
   mono?: boolean
 }
 
+// Five panels; the middle one (Bramble) opens expanded.
 export const sliderImages: SliderItem[] = [
   { title: 'Cocoon', date: new Date('2026-12-13'), style: 'Neo-Tribal', bodyPart: 'Flash design', image: '/assets/slider/neotribal-cocoon.png' },
   { title: 'Braid', date: new Date('2026-12-13'), style: 'Neo-Tribal', bodyPart: 'Flash design', image: '/assets/slider/neotribal-braid.png' },
-  { title: 'Pike', date: new Date('2026-12-13'), style: 'Neo-Tribal', bodyPart: 'Flash design', image: '/assets/slider/neotribal-pike.png' },
-  { title: 'Quill', date: new Date('2026-12-13'), style: 'Neo-Tribal', bodyPart: 'Flash design', image: '/assets/slider/neotribal-quill.png' },
+  { title: 'Bramble', date: new Date('2026-12-17'), style: 'Neo-Tribal', bodyPart: 'Flash design', image: '/assets/slider/neotribal-bramble.png' },
   { title: 'Mast', date: new Date('2026-12-13'), style: 'Neo-Tribal', bodyPart: 'Flash design', image: '/assets/slider/neotribal-mast.png' },
-  { title: 'Reed', date: new Date('2026-12-13'), style: 'Neo-Tribal', bodyPart: 'Flash design', image: '/assets/slider/neotribal-reed.png' },
   { title: 'Flare', date: new Date('2026-12-13'), style: 'Neo-Tribal', bodyPart: 'Flash design', image: '/assets/slider/neotribal-flare.png' },
 ]

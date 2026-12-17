@@ -10,6 +10,8 @@ const accordionImage = src => {
   return { src: url, srcSet, sizes };
 };
 
+const MOBILE_QUERY = '(max-width: 520px)';
+
 const DEFAULT_ITEMS = [
   { image: 'https://picsum.photos/id/1015/900/1200', label: 'Canyon', link: '#' },
   { image: 'https://picsum.photos/id/1018/900/1200', label: 'Ridgeline', link: '#' },
@@ -28,6 +30,12 @@ const AccordionGallery = ({
   gap = 10,
   radius = 16,
   expandRatio = 0.52,
+  // Phones (<=520px) get their own, tighter layout: the active panel takes
+  // almost the whole row and the rest shrink to thin slivers.
+  mobileExpandRatio = 0.82,
+  mobileGap = 4,
+  mobileRadius = 10,
+  mobileHeight = 380,
   orientation = 'horizontal',
   duration = 0.6,
   ease = 'power3.out',
@@ -49,6 +57,22 @@ const AccordionGallery = ({
   const firstRunRef = useRef(true);
   const mediaSizeRef = useRef(320);
 
+  const [isMobile, setIsMobile] = useState(
+    () => typeof window !== 'undefined' && !!window.matchMedia && window.matchMedia(MOBILE_QUERY).matches
+  );
+  useEffect(() => {
+    if (!window.matchMedia) return;
+    const mq = window.matchMedia(MOBILE_QUERY);
+    const onChange = () => setIsMobile(mq.matches);
+    onChange();
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+  const ratio = isMobile ? mobileExpandRatio : expandRatio;
+  const panelGap = isMobile ? mobileGap : gap;
+  const panelRadius = isMobile ? mobileRadius : radius;
+  const rowHeight = isMobile ? mobileHeight : height;
+
   const vertical = orientation === 'vertical';
   const count = items.length;
   const [active, setActive] = useState(Math.min(Math.max(defaultIndex, 0), count - 1));
@@ -65,7 +89,7 @@ const AccordionGallery = ({
       const panels = panelRefs.current;
       if (!panels.length) return;
 
-      const r = Math.min(Math.max(expandRatio, 0.2), 0.9);
+      const r = Math.min(Math.max(ratio, 0.2), 0.95);
       const grow = count > 1 ? (r * (count - 1)) / (1 - r) : 1;
       const mediaSize = mediaSizeRef.current;
 
@@ -119,7 +143,7 @@ const AccordionGallery = ({
     [
       active,
       count,
-      expandRatio,
+      ratio,
       duration,
       ease,
       vertical,
@@ -139,8 +163,8 @@ const AccordionGallery = ({
     const measure = () => {
       const rect = el.getBoundingClientRect();
       const total = vertical ? rect.height : rect.width;
-      const usable = Math.max(total - gap * (count - 1), 120);
-      const size = Math.max(140, usable * Math.min(Math.max(expandRatio, 0.2), 0.9) * 1.22);
+      const usable = Math.max(total - panelGap * (count - 1), 120);
+      const size = Math.max(140, usable * Math.min(Math.max(ratio, 0.2), 0.95) * 1.22);
       mediaSizeRef.current = size;
       el.style.setProperty('--ag-media-size', `${size}px`);
       applyLayout(!firstRunRef.current);
@@ -150,7 +174,7 @@ const AccordionGallery = ({
     const ro = new ResizeObserver(measure);
     ro.observe(el);
     return () => ro.disconnect();
-  }, [applyLayout, gap, count, expandRatio, vertical]);
+  }, [applyLayout, panelGap, count, ratio, vertical]);
 
   useEffect(() => {
     applyLayout(!firstRunRef.current);
@@ -224,9 +248,9 @@ const AccordionGallery = ({
         '--ag-accent': accentColor,
         '--ag-overlay': overlayColor,
         '--ag-text': textColor,
-        '--ag-gap': `${gap}px`,
-        '--ag-radius': `${radius}px`,
-        height: vertical ? `${Math.round(height * 1.6)}px` : `${height}px`
+        '--ag-gap': `${panelGap}px`,
+        '--ag-radius': `${panelRadius}px`,
+        height: vertical ? `${Math.round(rowHeight * 1.6)}px` : `${rowHeight}px`
       }}
       role={expandOnClick ? 'group' : 'list'}
       aria-label="Image accordion gallery"
@@ -239,7 +263,7 @@ const AccordionGallery = ({
             key={i}
             ref={el => (panelRefs.current[i] = el)}
             className={`ag-panel${isActive ? ' ag-panel--active' : ''}`}
-            style={{ borderRadius: `${radius}px` }}
+            style={{ borderRadius: `${panelRadius}px` }}
             href={!expandOnClick && item.link ? item.link : undefined}
             type={expandOnClick ? 'button' : undefined}
             onClick={e => handleClick(i, e)}

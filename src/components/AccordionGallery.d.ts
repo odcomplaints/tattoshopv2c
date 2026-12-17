@@ -20,6 +20,10 @@ export type AccordionGalleryProps = {
   gap?: number
   radius?: number
   expandRatio?: number
+  mobileExpandRatio?: number
+  mobileGap?: number
+  mobileRadius?: number
+  mobileHeight?: number
   orientation?: 'horizontal' | 'vertical'
   duration?: number
   ease?: string
