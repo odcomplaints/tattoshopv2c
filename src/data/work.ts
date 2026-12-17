@@ -77,7 +77,6 @@ export const work: Work[] = [
   { id: 'neotribal-snarl', title: 'Snarl', date: new Date('2026-12-12'), style: 'Neo-Tribal', bodyPart: 'Forearm', image: '/assets/work/neotribal-snarl.png' },
   { id: 'neotribal-hex', title: 'Hex', date: new Date('2026-12-12'), style: 'Neo-Tribal', bodyPart: 'Forearm', image: '/assets/work/neotribal-hex.png' },
   { id: 'neotribal-strand', title: 'Strand', date: new Date('2026-12-12'), style: 'Neo-Tribal', bodyPart: 'Flash design', image: '/assets/work/neotribal-strand.png' },
-  { id: 'neotribal-wisp', title: 'Wisp', date: new Date('2026-12-13'), style: 'Neo-Tribal', bodyPart: 'Flash design', image: '/assets/work/neotribal-wisp.png' },
   { id: 'neotribal-fang', title: 'Fang', date: new Date('2026-12-13'), style: 'Neo-Tribal', bodyPart: 'Flash design', image: '/assets/work/neotribal-fang.png' },
   { id: 'neotribal-bramble', title: 'Bramble', date: new Date('2026-12-17'), style: 'Neo-Tribal', bodyPart: 'Flash design', image: '/assets/work/neotribal-bramble.png' },
   // Hidden: Aftermath, Ashes, Reverie, Fracture
